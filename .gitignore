@@ -1,0 +1,6 @@
+# 不上傳的文件
+
+.venv
+.vscode
+.git
+
