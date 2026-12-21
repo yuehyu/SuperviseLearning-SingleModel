@@ -13,3 +13,22 @@ def linear_regression(X, y, w, b):
   dw: 權重係數 一階偏導
   db: 偏置 一階偏導
   """
+  
+  # 訓練樣本量
+  num_train = X.shape[0]
+  # 訓練特徵量
+  num_feature = X.shape[1]
+
+  # 線性回歸模型預測值
+  y_hat = np.dot(w,X) + b
+  
+  # 計算預測值和真實值的均方誤差
+  loss = np.sum((y_hat - y)**2)/num_train
+
+  # 對權重一階梯度
+  dw = np.dot(X.T, (y_hat - y))/num_train
+
+  # 對偏差一階梯度
+  db = np.sum((y_hat-y))/num_train
+
+  return y_hat, loss, dw, db
