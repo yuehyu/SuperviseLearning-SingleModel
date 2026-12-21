@@ -32,3 +32,19 @@ def linear_regression(X, y, w, b):
   db = np.sum((y_hat-y))/num_train
 
   return y_hat, loss, dw, db
+
+def initialize_params(dims):
+  """
+  輸入：
+  dims: 訓練資料變數的維度
+  輸出：
+  W: 初始化權重係數
+  b: 初始化偏置係數
+  """
+
+  # 初始化權重係數為零向量
+  W = np.zeros((dims,1))
+  # 初始化偏置係數為零
+  b = 0
+
+  return W, b
