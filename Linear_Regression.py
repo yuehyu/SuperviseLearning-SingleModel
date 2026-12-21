@@ -48,3 +48,50 @@ def initialize_params(dims):
   b = 0
 
   return W, b
+
+def linear_train(X, y, learning_rate=0.01, epochs=10000):
+  """
+  輸入：
+  X: 輸入變數矩陣
+  y: 輸出標籤向量
+  learning_rate: 學習率
+  epochs: 訓練迭代次數
+  輸出：
+  loss_history: 每次迭代的均方損失值
+  params: 最佳化後的參數字典
+  grads: 最佳化後的參數梯度字典
+  """
+
+  # 紀錄訓練損失的空列表
+  loss_history = []
+
+  # 初始化模型參數
+  W, b = initialize_params(X.shape[1])
+
+  # 迭代訓練
+  for i in range(1, epochs):
+    # 計算目前迭代的預測值、均方損失、梯度
+    y_hat, loss, dw, db = linear_regression(X, y, W, b)
+
+    # 基於梯度下降法的參數更新
+    W += -learning_rate * dw
+    b += -learning_rate * db
+    
+    # 紀錄目前迭代的損失
+    loss_history.append(loss)
+
+    # 每100次迭代列印目前損失訊息
+    if i % 100 == 0:
+      print(f'Epoch{i}, Loss{loss}')
+
+    # 將目前最佳化後的參數儲存至字典
+    params = {
+      'W': W,
+      'b': b,
+    }
+    # 將目前迭代的梯度儲存至字典
+    grads = {
+      'dw': dw,
+      'db': db,
+    }
+  return loss_history, params, grads
