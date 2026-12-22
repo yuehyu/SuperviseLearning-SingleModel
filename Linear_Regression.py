@@ -127,3 +127,8 @@ def linear_train(X, y, learning_rate=0.01, epochs=10000):
     }
   return loss_history, params, grads
 
+
+# 線性回歸訓練模型
+loss_history, params, grads = linear_train(X_train, y_train, learning_rate=0.01, epochs=200000)
+# 列印訓練後的模型參數
+print(params)
