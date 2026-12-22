@@ -51,7 +51,7 @@ def linear_regression(X, y, w, b):
   num_feature = X.shape[1]
 
   # 線性回歸模型預測值
-  y_hat = np.dot(w,X) + b
+  y_hat = np.dot(X, w) + b
   
   # 計算預測值和真實值的均方誤差
   loss = np.sum((y_hat - y)**2)/num_train
