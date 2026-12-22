@@ -1,6 +1,6 @@
 import numpy as np
 from sklearn.datasets import load_diabetes
-from sklearn.datasets import shuffle
+from sklearn.utils import shuffle
 
 # 獲取 diabetes 資料集
 diabetes = load_diabetes()
