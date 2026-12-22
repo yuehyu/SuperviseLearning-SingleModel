@@ -8,7 +8,27 @@ diabetes = load_diabetes()
 # 獲取輸入和標籤
 data, target = diabetes.data, diabetes.target
 
+# 打亂資料集
+X, y= shuffle(data, target, random_state=13)
 
+# 劃分資料集 8：2 訓練集和測試集
+offset = int(data.shape[0]*0.8)
+
+# 訓練集
+X_train, y_train = X[:offset], y[:offset]
+
+# 測試集
+X_test, y_test = X[offset:], y[offset:]
+
+# 將訓練集改為列向量
+y_train = y_train.reshape(-1, 1)
+
+# 將測試集改為列向量
+y_test = y_test.reshape(-1, 1)
+
+# 列印訓練集和測試集的維度
+print(f"train data shape: {X_train.shape}, train target shape: {y_train.shape}")
+print(f"test data shape: {X_test.shape}, test target shape: {y_test.shape}")
 
 
 def linear_regression(X, y, w, b):
