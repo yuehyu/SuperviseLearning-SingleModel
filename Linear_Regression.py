@@ -1,4 +1,15 @@
 import numpy as np
+from sklearn.datasets import load_diabetes
+from sklearn.datasets import shuffle
+
+# 獲取 diabetes 資料集
+diabetes = load_diabetes()
+
+# 獲取輸入和標籤
+data, target = diabetes.data, diabetes.target
+
+
+
 
 def linear_regression(X, y, w, b):
   """
@@ -95,3 +106,4 @@ def linear_train(X, y, learning_rate=0.01, epochs=10000):
       'db': db,
     }
   return loss_history, params, grads
+
