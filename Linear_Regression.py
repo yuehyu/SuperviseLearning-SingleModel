@@ -132,3 +132,47 @@ def linear_train(X, y, learning_rate=0.01, epochs=10000):
 loss_history, params, grads = linear_train(X_train, y_train, learning_rate=0.01, epochs=200000)
 # 列印訓練後的模型參數
 print(params)
+
+def predit(X, params):
+  """
+  輸入：
+  X: 測試集
+  params: 模型訓練參數
+  輸出：
+  y_pred: 模型預測結果
+  """
+  # 獲取模型參數
+  w = params["W"]
+  b = params["b"]
+  # 預測
+  y_pred = np.dot(X, w) + b
+  return y_pred
+
+# 基於測試集的預測
+y_pred = predit(X_test, params)
+
+# 定義 R^2 係數函數
+def r2_score(y_test, y_predit):
+  """
+  輸入：
+  y_test: 測試集標籤值
+  y_predit: 測試集預測值
+  輸出：
+  r2: R^2係數
+  """
+
+  # 測試集標籤均值
+  y_avg = np.mean(y_test)
+
+  # 總離差平方和
+  ss_tot = np.sum((y_test-y_avg)**2)
+
+  # 殘差平方和
+  ss_res = np.sum((y_pred-y_test)**2)
+
+  # 計算R^2
+  r2 = 1-(ss_res/ss_tot)
+  return r2
+
+R_score = r2_score(y_test, y_pred)
+print(R_score)
