@@ -2,6 +2,12 @@ import numpy as np
 from sklearn.datasets import load_diabetes
 from sklearn.utils import shuffle
 
+from sklearn import linear_model
+from sklearn.metrics import mean_squared_error, r2_score
+
+# 定義模型實例
+regr = linear_model.LinearRegression()
+
 # 獲取 diabetes 資料集
 diabetes = load_diabetes()
 
@@ -175,4 +181,16 @@ def r2_score(y_test, y_predit):
   return r2
 
 R_score = r2_score(y_test, y_pred)
-print(R_score)
+print(f"User Defined Function(UDF):{R_score: .3f}")
+
+# Sklearn Model 擬和訓練資料
+regr.fit(X_train, y_train)
+
+# Sklearn Model 預測值
+sklearn_predit = regr.predict(X_test)
+
+# Sklearn Model 均方誤差
+print(f"Mean Squared Error: {mean_squared_error(y_test, sklearn_predit):.2f}")
+
+# Sklearn Model 計算R^2
+print(f"R Squared Score: {r2_score(y_test, sklearn_predit):.3f}")
