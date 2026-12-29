@@ -137,7 +137,12 @@ def predict(X, params):
 
 
 matplotlib.use('TkAgg')
-# 生成 100*2 的模擬二分類資料集
+"""
+生成 100*2 的模擬二分類資料集
+X => X 是形狀為 (100, 2) 的二維陣列，100 筆資料各有 2 個特徵(x 軸與 y 軸座標)
+
+labels =>長度為 100 的一維陣列，記錄每筆資料屬於類別 0 還是 1
+"""
 X, labels = make_classification(
   n_samples=100,
   n_features=2,
@@ -163,6 +168,13 @@ for k, col in zip(unique_label, colors):
 plt.title("Simulated binary data set")
 # plt.show()
 plt.savefig("binary_data.png")
+
+
+"""
+X => X 是形狀為 (100, 2) 的二維陣列，100 筆資料各有 2 個特徵(x 軸與 y 軸座標)
+
+labels =>長度為 100 的一維陣列，記錄每筆資料屬於類別 0 還是 1
+"""
 
 #  按照 9：1 劃分訓練集和測試集
 offset = int(X.shape[0]*0.9)
