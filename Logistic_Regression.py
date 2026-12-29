@@ -112,3 +112,22 @@ def logistic_train(X, y, learninig_rate, epochs):
   }
   
   return cost_list, params, grads
+
+"""定義預測函數"""
+def predict(X, params):
+  """
+  輸入：
+  X: 輸入特徵矩陣
+  params: 訓練好的模型參數
+  輸出：
+  y_pred: 轉換後的模型預測值
+  """
+  # 模型預測值
+  y_pred = sigmoid(np.dot(X, params['W'])+params['b'])
+  # 基於分類閥值對機率預測做類別轉換
+  for i in range(len(y_pred)):
+    if y_pred[i]>0.5:
+      y_pred[i] = 1
+    else:
+      y_pred[i]= 0
+  return y_pred
