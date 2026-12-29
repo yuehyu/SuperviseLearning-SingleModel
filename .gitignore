@@ -1,7 +1,7 @@
 # 不上傳的文件
 
-venv
-.vscode
-.git
+venv/
+.vscode/
+.git/
 LinuxPip.txt
-.png
+*.png
