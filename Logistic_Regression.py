@@ -161,5 +161,17 @@ for k, col in zip(unique_label, colors):
   plt.plot(x_k[:, 0], x_k[:, 1], 'o', markerfacecolor=col,markeredgecolor='k',markersize=14
 )
 plt.title("Simulated binary data set")
-plt.show()
-# plt.savefig("binary_data.png")
+# plt.show()
+plt.savefig("binary_data.png")
+
+#  按照 9：1 劃分訓練集和測試集
+offset = int(X.shape[0]*0.9)
+X_train, y_train = X[:offset], labels[:offset]
+X_test, y_test = X[offset:], labels[offset:]
+y_train = y_train.reshape((-1, 1))
+y_test = y_test.reshape((-1, 1))
+
+print(f"X_train: {X_train.shape}")
+print(f"X_test: {X_test.shape}")
+print(f"y_train: {y_train.shape}")
+print(f"y_test: {y_test.shape}")
