@@ -1,4 +1,7 @@
 import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+from sklearn.datasets._samples_generator import make_classification
 
 """定義 Sigmoid 函數"""
 def sigmoid(x):
@@ -131,3 +134,32 @@ def predict(X, params):
     else:
       y_pred[i]= 0
   return y_pred
+
+
+matplotlib.use('TkAgg')
+# 生成 100*2 的模擬二分類資料集
+X, labels = make_classification(
+  n_samples=100,
+  n_features=2,
+  n_redundant=0,
+  n_informative=2,
+  random_state=1,
+  n_clusters_per_class=2
+)
+# 設定隨機種子
+rng = np.random.RandomState(2)
+#  對生成的特徵資料添加一組均勻分佈的噪聲
+X += 2*rng.uniform(size=X.shape)
+# 標籤類別數
+unique_label = set(labels)
+
+# 根據標籤類別數設定顏色
+colors = plt.cm.Spectral(np.linspace(0, 1, len(unique_label)))
+
+for k, col in zip(unique_label, colors):
+  x_k = X[labels==k]
+  plt.plot(x_k[:, 0], x_k[:, 1], 'o', markerfacecolor=col,markeredgecolor='k',markersize=14
+)
+plt.title("Simulated binary data set")
+plt.show()
+# plt.savefig("binary_data.png")
