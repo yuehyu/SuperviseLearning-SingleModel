@@ -64,3 +64,51 @@ def logistic(X, y, W, b):
 
   return a, cost, dW, db
 
+"""定義 邏輯回歸模型訓練過程"""
+def logistic_train(X, y, learninig_rate, epochs):
+  """
+  輸入：
+  X:
+  y:
+  learning_rate:
+  epochs:
+  輸出：
+  cost_list:
+  params:
+  grads:
+  """
+
+  # 初始化模型參數
+  W, b=initialize_params(W, b)
+
+  # 初始化損失列表
+  cost_list = []
+
+  # 迭代訓練
+  for i in range(epochs):
+    # 計算目前迭代的模型輸出和損失, 參數梯度
+    a, cost, dW, db = logistic(X, y, W, b)
+
+    # 參數更新
+    W = W-learninig_rate*dW
+    b = b-learninig_rate*db
+
+    # 紀錄損失
+    if i%100==0:
+      cost_list.append(cost)
+    # 列印訓練過程中的損失
+    if i%100==0:
+      print(f"Epoch: {epochs}, Cost: {cost}:.2f")
+  
+  # 儲存參數
+  params = {
+    'W':W,
+    'b':b,
+  }
+  #  儲存梯度
+  grads = {
+    'dW':dW,
+    'db':db,
+  }
+  
+  return cost_list, params, grads
