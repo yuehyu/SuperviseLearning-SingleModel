@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 from sklearn.datasets._samples_generator import make_classification
 from sklearn.metrics import classification_report
 
+# 匯入邏輯回歸演算法模組
+from sklearn.linear_model import LogisticRegression
 
 
 """定義 Sigmoid 函數"""
@@ -262,3 +264,10 @@ def plot_decision_boundary(X_train, y_train, params):
 
 plot_decision_boundary(X_train, y_train, params)
 
+# 擬合訓練集
+clf = LogisticRegression(random_state=0).fit(X_train, y_train)
+
+# 預測測試集
+y_pred = clf.predict(X_test)
+
+print(y_pred)
