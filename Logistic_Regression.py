@@ -209,3 +209,56 @@ print(y_pred)
 
 # 測試集分類評估報告
 print(classification_report(y_test, y_pred))
+
+# 繪製邏輯回歸分類決策邊界
+def plot_decision_boundary(X_train, y_train, params):
+  """
+  輸入：
+  X_train: 訓練集輸入
+  y_train: 訓練集標籤
+  params: 訓練好的模型參數
+  輸出：
+  分類決策邊界
+  """
+
+  # 訓練集樣本量
+  n = X_train.shape[0]
+
+  # 初始化類別座標點列表
+  xcord1 = []
+  ycord1 = []
+  xcord2 = []
+  ycord2 = []
+
+  # 獲取兩類座標點並存入列表
+  for i in range(n):
+    if y_train[i]==1:
+      xcord1.append(X_train[i][0])
+      ycord1.append(X_train[i][1])
+    else:
+      xcord2.append(X_train[i][0])
+      ycord2.append(X_train[i][1])
+
+  # 建立繪圖
+  fig = plt.figure()
+  ax = fig.add_subplot(111)
+
+  # 繪製兩類散點(不同顏色)
+  ax.scatter(xcord1, ycord1, s=32, c='red')
+  ax.scatter(xcord2, ycord2, s=32, c='green')
+
+  # 取值範圍
+  x = np.arange(-1.5, 3, 0.1)
+
+  # 分類決策邊界公式
+  y = (-params['b']-params['W'][0]*x)/params['W'][1]
+
+  # 繪圖
+  ax.plot(x, y)
+  plt.xlabel('X1')
+  plt.ylabel('X2')
+  plt.savefig('decision_binary.png')
+  # plt.show()
+
+plot_decision_boundary(X_train, y_train, params)
+
