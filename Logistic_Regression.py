@@ -2,6 +2,9 @@ import numpy as np
 import matplotlib
 import matplotlib.pyplot as plt
 from sklearn.datasets._samples_generator import make_classification
+from sklearn.metrics import classification_report
+
+
 
 """定義 Sigmoid 函數"""
 def sigmoid(x):
@@ -203,3 +206,6 @@ print(params)
 # 基於訓練參數對測試資料集進行預測
 y_pred = predict(X_test, params)
 print(y_pred)
+
+# 測試集分類評估報告
+print(classification_report(y_test, y_pred))
