@@ -23,7 +23,7 @@ def initialize_params(dims):
   z:  初始化後的參數向量 w 和參數值 b
   """
   
-  # 將權重向量初始化為零向量(列向量)
+  # 將權重向量初始化為零向量(行向量單行)
   W = np.zeros((dims, 1))
   #  將偏置向量初始化為零
   b = 0
@@ -68,7 +68,7 @@ def logistic(X, y, W, b):
   return a, cost, dW, db
 
 """定義 邏輯回歸模型訓練過程"""
-def logistic_train(X, y, learninig_rate, epochs):
+def logistic_train(X, y, learninig_rate=0.001, epochs=10000):
   """
   輸入：
   X:
@@ -82,7 +82,7 @@ def logistic_train(X, y, learninig_rate, epochs):
   """
 
   # 初始化模型參數
-  W, b=initialize_params(W, b)
+  W, b=initialize_params(X.shape[1])
 
   # 初始化損失列表
   cost_list = []
@@ -187,3 +187,19 @@ print(f"X_train: {X_train.shape}")
 print(f"X_test: {X_test.shape}")
 print(f"y_train: {y_train.shape}")
 print(f"y_test: {y_test.shape}")
+"""
+X_train: (90, 2)
+X_test: (10, 2)
+y_train: (90, 1)
+y_test: (10, 1)
+"""
+
+#  執行邏輯回歸模型訓練
+cost_list, params, grads = logistic_train(X_train, y_train, 0.02, 20000)
+
+#  列印訓練好的模型參數
+print(params)
+
+# 基於訓練參數對測試資料集進行預測
+y_pred = predict(X_test, params)
+print(y_pred)
