@@ -2,7 +2,6 @@ import numpy as np
 import matplotlib
 import matplotlib.pyplot as plt
 from sklearn.datasets._samples_generator import make_classification
-import math
 
 
 
