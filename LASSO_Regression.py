@@ -126,8 +126,10 @@ X = np.column_stack((np.ones((x.shape[0], 1)), x))
 # print(X.shape)
 X_train, y_train = X[:70], y[:70]
 X_test, y_test = X[70:], y[70:]
-print(X_train.shape, y_train.shape, X_test.shape, y_test.shape)
+
 
 # 訓練
 loss_history, params, grads = lasso_train(X_train, y_train, 0.005, 20000)
 print(params)
+print(X_train.shape, y_train.shape, X_test.shape, y_test.shape)
+# (70, 101) (70, 1) (31, 101) (31, 1)
