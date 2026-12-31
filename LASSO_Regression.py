@@ -1,5 +1,12 @@
 import numpy as np
 
+# 匯入 Sklearn linear model
+from sklearn import linear_model
+
+# 建立 LASSO 實例
+SK_LASSO = linear_model.Lasso(alpha=0.1)
+
+
 """定義符號函數"""
 def sign(x):
   """
@@ -133,3 +140,10 @@ loss_history, params, grads = lasso_train(X_train, y_train, 0.005, 20000)
 print(params)
 print(X_train.shape, y_train.shape, X_test.shape, y_test.shape)
 # (70, 101) (70, 1) (31, 101) (31, 1)
+
+# Sklearn 對訓練資料集進行擬合
+SK_LASSO.fit(X_train, y_train)
+# 列印模型相關係數
+print(f'\nsklearn LASSO intercept: {SK_LASSO.intercept_}\n')
+print(f'\nsklearn LASSO coefficients: {SK_LASSO.coef_}\n')
+print(f'\nsklearn LASSO number of iterations: {SK_LASSO.n_iter_}\n')
