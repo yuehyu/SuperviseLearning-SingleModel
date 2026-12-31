@@ -47,3 +47,20 @@ def L1_loss(X, y, w, b, alpha):
   dw = np.dot(X.T,(y_hat-y))/num_train+alpha*vec_sign(w)
   db = np.sum((y_hat-y))/num_train
   return loss, dw, db
+
+"""初始化模型參數"""
+def initalize_params(dims):
+  """
+  輸入：
+  dims: 訓練資料變數維度
+  輸出：
+  w: 初始化權重係數值
+  b: 初始化偏置參數
+  """
+
+  # 初始化權重係數為零向量(行向) 
+  w = np.zeros((dims, 1))
+  # 初始化偏置參數為零
+  b = 0
+  return w, b
+
