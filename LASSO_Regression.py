@@ -72,7 +72,7 @@ def initalize_params(dims):
   return w, b
 
 """定義 LASSO回歸 模型的訓練過程"""
-def lasso_train(X, y, learning_rate= 0.001, epochs= 10000):
+def lasso_train(X, y, learning_rate= 0.01, epochs= 1000):
   """
   輸入：
   X: 輸入變數矩陣
@@ -92,7 +92,7 @@ def lasso_train(X, y, learning_rate= 0.001, epochs= 10000):
   w, b = initalize_params(X.shape[1])
 
   # 迭代訓練
-  for i in range(epochs):
+  for i in range(1, epochs):
     y_hat, loss, dw, db = L1_loss(X, y, w, b, 0.1)
     # 基於梯度下降法更新參數
     w += -learning_rate*dw
@@ -136,7 +136,7 @@ X_test, y_test = X[70:], y[70:]
 
 
 # 訓練
-loss_history, params, grads = lasso_train(X_train, y_train, 0.005, 20000)
+loss_history, params, grads = lasso_train(X_train, y_train, 0.01, 300)
 print(params)
 print(X_train.shape, y_train.shape, X_test.shape, y_test.shape)
 # (70, 101) (70, 1) (31, 101) (31, 1)
