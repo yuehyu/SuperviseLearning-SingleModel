@@ -2,7 +2,10 @@ import numpy as np
 import matplotlib
 import matplotlib.pyplot as plt
 from sklearn.datasets._samples_generator import make_classification
+from sklearn.metrics import classification_report
 
+# 匯入邏輯回歸演算法模組
+from sklearn.linear_model import LogisticRegression
 
 
 """定義 Sigmoid 函數"""
@@ -25,7 +28,7 @@ def initialize_params(dims):
   z:  初始化後的參數向量 w 和參數值 b
   """
   
-  # 將權重向量初始化為零向量(列向量)
+  # 將權重向量初始化為零向量(行向量單行)
   W = np.zeros((dims, 1))
   #  將偏置向量初始化為零
   b = 0
@@ -70,7 +73,7 @@ def logistic(X, y, W, b):
   return a, cost, dW, db
 
 """定義 邏輯回歸模型訓練過程"""
-def logistic_train(X, y, learninig_rate, epochs):
+def logistic_train(X, y, learninig_rate=0.001, epochs=10000):
   """
   輸入：
   X:
@@ -84,7 +87,7 @@ def logistic_train(X, y, learninig_rate, epochs):
   """
 
   # 初始化模型參數
-  W, b=initialize_params(W, b)
+  W, b=initialize_params(X.shape[1])
 
   # 初始化損失列表
   cost_list = []
@@ -189,3 +192,82 @@ print(f"X_train: {X_train.shape}")
 print(f"X_test: {X_test.shape}")
 print(f"y_train: {y_train.shape}")
 print(f"y_test: {y_test.shape}")
+"""
+X_train: (90, 2)
+X_test: (10, 2)
+y_train: (90, 1)
+y_test: (10, 1)
+"""
+
+#  執行邏輯回歸模型訓練
+cost_list, params, grads = logistic_train(X_train, y_train, 0.02, 20000)
+
+#  列印訓練好的模型參數
+print(params)
+
+# 基於訓練參數對測試資料集進行預測
+y_pred = predict(X_test, params)
+print(y_pred)
+
+# 測試集分類評估報告
+print(classification_report(y_test, y_pred))
+
+# 繪製邏輯回歸分類決策邊界
+def plot_decision_boundary(X_train, y_train, params):
+  """
+  輸入：
+  X_train: 訓練集輸入
+  y_train: 訓練集標籤
+  params: 訓練好的模型參數
+  輸出：
+  分類決策邊界
+  """
+
+  # 訓練集樣本量
+  n = X_train.shape[0]
+
+  # 初始化類別座標點列表
+  xcord1 = []
+  ycord1 = []
+  xcord2 = []
+  ycord2 = []
+
+  # 獲取兩類座標點並存入列表
+  for i in range(n):
+    if y_train[i]==1:
+      xcord1.append(X_train[i][0])
+      ycord1.append(X_train[i][1])
+    else:
+      xcord2.append(X_train[i][0])
+      ycord2.append(X_train[i][1])
+
+  # 建立繪圖
+  fig = plt.figure()
+  ax = fig.add_subplot(111)
+
+  # 繪製兩類散點(不同顏色)
+  ax.scatter(xcord1, ycord1, s=32, c='red')
+  ax.scatter(xcord2, ycord2, s=32, c='green')
+
+  # 取值範圍
+  x = np.arange(-1.5, 3, 0.1)
+
+  # 分類決策邊界公式
+  y = (-params['b']-params['W'][0]*x)/params['W'][1]
+
+  # 繪圖
+  ax.plot(x, y)
+  plt.xlabel('X1')
+  plt.ylabel('X2')
+  plt.savefig('decision_binary.png')
+  # plt.show()
+
+plot_decision_boundary(X_train, y_train, params)
+
+# 擬合訓練集
+clf = LogisticRegression(random_state=0).fit(X_train, y_train)
+
+# 預測測試集
+y_pred = clf.predict(X_test)
+
+print(y_pred)
