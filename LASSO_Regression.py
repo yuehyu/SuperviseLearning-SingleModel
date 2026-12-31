@@ -46,7 +46,7 @@ def L1_loss(X, y, w, b, alpha):
   # 基於向量化符號函數的參數梯度計算
   dw = np.dot(X.T,(y_hat-y))/num_train+alpha*vec_sign(w)
   db = np.sum((y_hat-y))/num_train
-  return loss, dw, db
+  return y_hat, loss, dw, db
 
 """初始化模型參數"""
 def initalize_params(dims):
@@ -63,4 +63,51 @@ def initalize_params(dims):
   # 初始化偏置參數為零
   b = 0
   return w, b
+
+"""定義 LASSO回歸 模型的訓練過程"""
+def lasso_train(X, y, learning_rate= 0.001, epochs= 10000):
+  """
+  輸入：
+  X: 輸入變數矩陣
+  y: 輸出標籤向量
+  learning_rate: 學習率
+  epochs: 訓練迭代次數
+  輸出：
+  loss_history: 每次迭代的L1 loss損失列表
+  params: 最佳化後的參數字典
+  grades: 最佳化後的參數梯度字典
+  """
+
+  # 紀錄訓練損失的空列表
+  loss_history = []
+
+  # 初始化模型參數
+  w, b = initalize_params(X.shape[0])
+
+  # 迭代訓練
+  for i in range(epochs):
+    y_hat, loss, dw, db = L1_loss(X, y, w, b, 0.1)
+    # 基於梯度下降法更新參數
+    w += -learning_rate*dw
+    b += -learning_rate*db
+
+    # 紀錄目前迭代的損失
+    loss_history.append(loss)
+
+    # 每50次列印目前損失訊息
+    if epochs%50 == 0:
+      print(f"Epochs: {i}, L1-Loss: {loss}")
+
+    # 將目前最佳化後的參數儲存至字典
+    params = {
+      "W" : w,
+      "b" : b,
+    }
+
+    # 將目前參數剃度儲存至字典
+    grads = {
+      'dw': dw,
+      'db': db,
+    }
+  return loss_history, params, grads
 
