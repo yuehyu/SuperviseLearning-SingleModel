@@ -82,7 +82,7 @@ def lasso_train(X, y, learning_rate= 0.001, epochs= 10000):
   loss_history = []
 
   # 初始化模型參數
-  w, b = initalize_params(X.shape[0])
+  w, b = initalize_params(X.shape[1])
 
   # 迭代訓練
   for i in range(epochs):
@@ -113,10 +113,21 @@ def lasso_train(X, y, learning_rate= 0.001, epochs= 10000):
 
 # 讀取文檔資料集
 data = np.genfromtxt('example.dat', delimiter=',')
-print(data.shape)
+# print(data.shape)
 
 # 選擇特徵和標籤
 x = data[:,0:100]
 y = data[:,100].reshape(-1,1)
-print(x.shape)
-print(y.shape)
+# print(x.shape)
+# print(y.shape)
+
+# 加一行
+X = np.column_stack((np.ones((x.shape[0], 1)), x))
+# print(X.shape)
+X_train, y_train = X[:70], y[:70]
+X_test, y_test = X[70:], y[70:]
+print(X_train.shape, y_train.shape, X_test.shape, y_test.shape)
+
+# 訓練
+loss_history, params, grads = lasso_train(X_train, y_train, 0.005, 20000)
+print(params)
