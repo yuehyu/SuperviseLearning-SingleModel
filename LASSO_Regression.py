@@ -111,3 +111,12 @@ def lasso_train(X, y, learning_rate= 0.001, epochs= 10000):
     }
   return loss_history, params, grads
 
+# 讀取文檔資料集
+data = np.genfromtxt('example.dat', delimiter=',')
+print(data.shape)
+
+# 選擇特徵和標籤
+x = data[:,0:100]
+y = data[:,100].reshape(-1,1)
+print(x.shape)
+print(y.shape)
